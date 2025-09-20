@@ -7,14 +7,23 @@ TENSORBOARD_LOG_DIR = "tensorboard_log"
 RESULTS_DIR = "results"
 
 # date format: '%Y-%m-%d'
-TRAIN_START_DATE = "2025-01-01"  # bug fix: set Monday right, start date set 2014-01-01 ValueError: all the input array dimensions for the concatenation axis must match exactly, but along dimension 0, the array at index 0 has size 1658 and the array at index 1 has size 1657
-TRAIN_END_DATE = "2025-01-08"
+# TRAIN_START_DATE = "2025-01-01"  # bug fix: set Monday right, start date set 2014-01-01 ValueError: all the input array dimensions for the concatenation axis must match exactly, but along dimension 0, the array at index 0 has size 1658 and the array at index 1 has size 1657
+# TRAIN_END_DATE = "2025-01-08"
 
-TEST_START_DATE = "2025-01-01"
-TEST_END_DATE = "2025-01-08"
+# TEST_START_DATE = "2025-01-01"
+# TEST_END_DATE = "2025-01-08"
 
 TRADE_START_DATE = "2025-01-01"
 TRADE_END_DATE = "2025-01-08"
+
+
+# cctx date format: '%Y%m%d %H:%M:%S'
+TRAIN_START_DATE = "20250101 00:00:00"
+TRAIN_END_DATE   = "20250131 00:00:00"
+
+TEST_START_DATE = "20250201 00:00:00"
+TEST_END_DATE = "20250208 00:00:00"
+
 
 # stockstats technical indicator column names
 # check https://pypi.org/project/stockstats/ for different names

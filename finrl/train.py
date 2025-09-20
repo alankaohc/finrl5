@@ -23,7 +23,7 @@ def train(
     drl_lib,
     env,
     model_name,
-    if_vix=True,
+    if_vix=False,
     **kwargs,
 ):
     # download data
@@ -40,7 +40,7 @@ def train(
         "turbulence_array": turbulence_array,
         "if_train": True,
     }
-    env_instance = env(config=env_config)
+    #env_instance = env(config=env_config)
 
     # read parameters
     cwd = kwargs.get("cwd", "./" + str(model_name))
