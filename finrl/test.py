@@ -18,7 +18,8 @@ def test(
     drl_lib,
     env,
     model_name,
-    if_vix=True,
+    if_vix=False,
+    #if_vix=True,
     **kwargs,
 ):
     # import data processor
@@ -40,7 +41,9 @@ def test(
         "turbulence_array": turbulence_array,
         "if_train": False,
     }
-    env_instance = env(config=env_config)
+    #env_instance = env(config=env_config)
+    env_instance = env(price_ary=price_array,tech_ary=tech_array)
+
 
     # load elegantrl needs state dim, action dim and net dim
     net_dimension = kwargs.get("net_dimension", 2**7)

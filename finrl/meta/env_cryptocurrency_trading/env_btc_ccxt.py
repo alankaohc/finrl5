@@ -117,6 +117,7 @@ class BitcoinEnv:  # custom env
             )
         ).astype(np.float32)
         info = {}
+        
         return state, info
 
     def step(self, action) -> (np.ndarray, float, bool, None):

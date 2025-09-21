@@ -26,7 +26,7 @@ ON_POLICY_MODELS = ["ppo"]
 #     "ornstein_uhlenbeck": OrnsteinUhlenbeckActionNoise,
 # }
 
-
+import numpy as np
 class DRLAgent:
     """Implementations of DRL algorithms
     Attributes
@@ -162,6 +162,7 @@ class DRLAgent:
 
         if_discrete = env.if_discrete
         device = next(act.parameters()).device
+        print("type(env)=", type(env))
         state, info = env.reset()
         print('state = ', state)
         done = False
@@ -177,6 +178,33 @@ class DRLAgent:
             action = (
                 a_tensor.detach().cpu().numpy()[0]
             )  # not need detach(), because using torch.no_grad() outside
+            
+            #action = np.array([a_tensor.detach().cpu().numpy()[0]])
+            
+            # 加入印出 Action 的 程式
+            ###################################################################
+            if if_discrete:
+                print("---discrete---")
+                a_tensor_ = act(s_tensor).argmax(dim=1)
+                action_ = int(a_tensor_.detach().cpu().numpy()[0])
+                mapping = {0: "Sell", 1: "Hold", 2: "Buy"}
+                action_name = mapping[action_]
+            else:
+                print("---Not discrete---") 
+                a_tensor_ = act(s_tensor)
+                action_ = float(a_tensor_.detach().cpu().numpy()[0])
+                if action_ > 0.05:
+                    action_name = "Buy"
+                elif action_ < -0.05:
+                    action_name = "Sell"
+                else:
+                    action_name = "Hold"
+
+            print(f"Step {steps}, Action = {action_name}")
+            #########################################################################
+
+
+
             state, reward, terminated, truncated, info = env.step(action)
             #print('env.day = ', env.day)
             total_asset = env.account + (env.price_ary[env.day] * env.stocks).sum()

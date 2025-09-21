@@ -86,7 +86,9 @@ def main() -> int:
     elif options.mode == "test":
         from finrl import test
 
-        env = StockTradingEnv
+        #env = StockTradingEnv
+        env = BitcoinEnv
+
 
         # demo for elegantrl
         # in current meta, with respect yahoofinance, kwargs is {}. For other data sources, such as joinquant, kwargs is not empty
